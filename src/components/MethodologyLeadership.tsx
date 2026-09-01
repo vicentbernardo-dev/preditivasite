@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
+import ademarPhoto from '../assets/FOTO-ADEMAR.png';
 
 interface MethodologyLeadershipProps {
   onOpenContact: () => void;
@@ -46,11 +47,11 @@ export const MethodologyLeadership: React.FC<MethodologyLeadershipProps> = ({ on
           {/* Founder Photo */}
           <div className="relative w-48 sm:w-56 h-64 sm:h-72 rounded-xl overflow-hidden bg-[#292A28] border border-white/10 flex-shrink-0">
             <img
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+              src={ademarPhoto}
               alt="Ademar Tozzo - CEO & Co-founder Preditiva"
-              className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-500"
+              className="w-full h-full object-cover object-top hover:scale-105 transition-all duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#000604]/80 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#000604]/60 via-transparent to-transparent pointer-events-none" />
           </div>
 
           {/* Founder Details */}
