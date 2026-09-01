@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'; // <-- useEffect adicionado
+import React, { useState, useEffect } from 'react'; 
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Search, ArrowRight, ArrowUpRight, Zap, ChevronDown, 
@@ -7,7 +7,7 @@ import {
 import { PageRoute } from './Navbar';
 import { RadarNewsletter } from './RadarNewsletter';
 
-// 1. IMPORTANDO O CLIENTE DO SANITY (ajuste o caminho se necessário)
+
 import { client } from '../lib/sanity'; 
 
 interface BlogPageProps {
@@ -17,9 +17,9 @@ interface BlogPageProps {
 
 type BlogCategory = 'TODOS' | 'CRM' | 'MÍDIA PAGA' | 'SEO' | 'SOCIAL' | 'DESIGN THINKING';
 
-// 2. ATUALIZANDO A INTERFACE PARA RECEBER OS DADOS DO SANITY
+
 interface ArticleItem {
-  id: string; // Vai receber o slug.current
+  id: string;
   category: string;
   categoryTag: string;
   title: string;
@@ -42,7 +42,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
   const [activeCategory, setActiveCategory] = useState<BlogCategory>('TODOS');
   const [showMore, setShowMore] = useState(false);
   
-  // 3. ESTADOS PARA OS POSTS DO SANITY
+
   const [posts, setPosts] = useState<ArticleItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -50,11 +50,11 @@ export const BlogPage: React.FC<BlogPageProps> = ({
     'TODOS', 'CRM', 'MÍDIA PAGA', 'SEO', 'SOCIAL', 'DESIGN THINKING',
   ];
 
-  // 4. EFEITO PARA BUSCAR OS DADOS NO SANITY
+
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        // Query GROQ: Busca posts, ordena do mais novo pro mais velho
+
         const query = `*[_type == "post"] | order(publishedAt desc) {
           "id": slug.current,
           title,
@@ -67,15 +67,15 @@ export const BlogPage: React.FC<BlogPageProps> = ({
 
         const data = await client.fetch(query);
 
-        // Formata os dados recebidos para o padrão do seu layout
+
         const formattedPosts = data.map((post: any) => {
-          // Formata data para "18 DEZ 2025"
+
           const dateObj = post.date ? new Date(post.date) : new Date();
           const formattedDate = dateObj.toLocaleDateString('pt-BR', {
             day: '2-digit', month: 'short', year: 'numeric'
           }).replace(/ de /g, ' ').replace('.', '').toUpperCase();
 
-          // Pega iniciais do autor (ex: "Stella Correia" -> "SC")
+
           const authorName = post.authorName || 'Redação';
           const initials = authorName.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase();
 
@@ -86,8 +86,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({
             title: post.title,
             excerpt: post.excerpt || post.title,
             date: formattedDate,
-            readTime: '5 min', // Pode ser dinâmico depois
-            image: post.image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80', // Imagem de fallback
+            readTime: '5 min', 
+            image: post.image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80', 
             author: {
               name: authorName,
               initials: initials
@@ -106,12 +106,12 @@ export const BlogPage: React.FC<BlogPageProps> = ({
     fetchPosts();
   }, []);
 
-  // 5. SEPARANDO O DESTAQUE (Post 1) DOS DEMAIS (Grid)
+
   const featuredPost = posts.length > 0 ? posts[0] : null;
   const gridPosts = posts.length > 1 ? posts.slice(1) : [];
 
-  // Lógica de "Carregar Mais" e Filtros aplicada aos posts do grid
-  const visibleGridPosts = showMore ? gridPosts : gridPosts.slice(0, 5); // Mostra 5 inicialmente, ou todos se showMore for true
+
+  const visibleGridPosts = showMore ? gridPosts : gridPosts.slice(0, 5); 
 
   const filteredArticles = visibleGridPosts.filter((art) => {
     const matchesSearch =
@@ -122,7 +122,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
     const matchesCategory =
       activeCategory === 'TODOS' ||
       art.category === activeCategory ||
-      (activeCategory === 'SEO' && art.category === 'GESTÃO'); // Sua regra de negócio mantida
+      (activeCategory === 'SEO' && art.category === 'GESTÃO'); 
 
     return matchesSearch && matchesCategory;
   });
@@ -205,7 +205,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              onClick={() => onNavigatePage('blog-post')} // Aqui no futuro você passará o ID: onClick={() => onNavigatePost(featuredPost.id)}
+              onClick={() => onNavigatePage('blog-post')} 
               className="group rounded-[32px] bg-[#1A1C1A] border border-[#3B4B35]/20 hover:border-[#0DF205]/40 overflow-hidden transition-all duration-300 shadow-2xl cursor-pointer"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px] items-stretch">
